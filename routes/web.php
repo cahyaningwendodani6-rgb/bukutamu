@@ -16,5 +16,7 @@ Auth::routes([
 Route::group([ 'middleware' => ['auth']], 
     function () {
         Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+        Route::get('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'index'])->name('ubah-profil');
+        Route::post('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'update'])->name('ubah-profil.update');
 } );
 

@@ -25,13 +25,13 @@
                 <ul class="dropdown-menu dropdown-menu-end">
                     
                     <li>
-                        <a class="dropdown-item" href="">
+                        <a class="dropdown-item" href="{{ route('ubah-profil') }}">
                             <i class="ti ti-user me-3 ti-md"></i><span class="align-middle">Ubah Profil</span>
                         </a>
                     </li>
                     <li>
                         <div class="d-grid px-2 pt-2 pb-1">
-                            <a class="btn btn-sm btn-danger d-flex" onclick="$('logout-form').submit()" href="javascript:void(0);" >
+                            <a class="btn btn-sm btn-danger d-flex" onclick="$('#logout-form').submit()" href="javascript:void(0);" >
                                 <small class="align-middle">Logout</small>
                                 <i class="ti ti-logout ms-2 ti-14px"></i>
                             </a>
