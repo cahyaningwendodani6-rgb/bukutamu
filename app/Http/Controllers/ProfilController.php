@@ -33,4 +33,5 @@ class ProfilController extends Controller
 
         return redirect()->route('ubah-profil')->with('success', 'Profil Berhasil Diubah');
     }
+    
 }

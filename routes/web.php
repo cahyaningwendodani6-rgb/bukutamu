@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -16,6 +17,9 @@ Auth::routes([
 Route::group([ 'middleware' => ['auth']], 
     function () {
         Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+        Route::resource('/admin', AdminController::class);
+
         Route::get('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'index'])->name('ubah-profil');
         Route::post('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'update'])->name('ubah-profil.update');
 } );
