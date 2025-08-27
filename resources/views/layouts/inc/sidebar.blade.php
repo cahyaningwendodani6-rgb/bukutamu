@@ -42,11 +42,11 @@
         </li>
 
         <li class="menu-item">
-            <a href="" class="menu-link">
+            <a href="{{ route('karyawan.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-apps-off"></i>
                 Karyawan
             </a>
-        </li>
+        </li>   
 
         <li class="menu-item">
             <a href="{{ route('admin.index') }}" class="menu-link">

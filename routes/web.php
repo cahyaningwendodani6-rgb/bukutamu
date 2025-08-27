@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\KaryawanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,6 +20,8 @@ Route::group([ 'middleware' => ['auth']],
         Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
         Route::resource('/admin', AdminController::class);
+
+        Route::resource('/karyawan', KaryawanController::class);
 
         Route::get('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'index'])->name('ubah-profil');
         Route::post('/ubah-profil',[App\Http\Controllers\ProfilController::class, 'update'])->name('ubah-profil.update');
