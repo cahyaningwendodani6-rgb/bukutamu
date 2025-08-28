@@ -35,7 +35,7 @@
         </li>
 
         <li class="menu-item">
-            <a href="" class="menu-link">
+            <a href="{{ route('tamu.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-users-group"></i>
                 Daftar Tamu
             </a>
