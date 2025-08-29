@@ -4,10 +4,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\TamuController;
+use App\Http\Controllers\FormController;
+use App\Http\Controllers\FormTamuController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [App\Http\Controllers\FormTamuController::class, 'index'])->name('form.index');
+Route::post('/', [App\Http\Controllers\FormTamuController::class, 'store'])->name('form.store');
+
+
 
 Auth::routes([
     'register' => false,
@@ -15,6 +18,7 @@ Auth::routes([
     'verify' => false,
     'confirm' => false
 ]);
+
 
 Route::group([ 'middleware' => ['auth']], 
     function () {
