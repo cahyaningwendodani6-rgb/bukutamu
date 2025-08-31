@@ -124,24 +124,27 @@
                         </div>
 
                         <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label for="karyawan_id" class="form-label">Karyawan yg Ditemui</label>
-                                <select name="karyawan_id" id="karyawan_id"
-                                    class="form-select @error('karyawan_id') is-invalid @enderror">
-                                    <option value="">Pilih Karyawan</option>
-                                    @foreach ($karyawan as $item)
-                                        <option value="{{ $item->id }}">
-                                            {{ $item->nip }} - {{ $item->nama }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="karyawan_id" class="form-label">Karyawan yg Ditemui</label>
+                                    <select name="karyawan_id" id="karyawan_id"
+                                        class="form-select @error('karyawan_id') is-invalid @enderror">
+                                        <option value="">Pilih Karyawan</option>
+                                        @foreach ($karyawan as $item)
+                                            <option value="{{ $item->id }}">
+                                                {{ $item->nip }} - {{ $item->nama }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label for="asal_instansi" class="form-label">Asal Instansi</label>
-                                    <input type="text" class="form-control @error('asal_instansi') is-invalid @enderror" id="asal_instansi" name="asal_instansi" value="{{ old('asal_instansi') }}" />
+                                    <input type="text"
+                                        class="form-control @error('asal_instansi') is-invalid @enderror"
+                                        id="asal_instansi" name="asal_instansi"
+                                        value="{{ old('asal_instansi') }}" />
                                     @error('asal_instansi')
                                         <div class="invalid-feedback d-block">
                                             {{ $message }}
@@ -152,7 +155,8 @@
                         </div>
                         <div class="form-group mb-3">
                             <label for="keperluan" class="form-label">Keperluan</label>
-                            <textarea name="keperluan" id="keperluan" class="form-control @error('keperluan') is-invalid @enderror" rows="2">{{ old('keperluan') }}</textarea>
+                            <textarea name="keperluan" id="keperluan" class="form-control @error('keperluan') is-invalid @enderror"
+                                rows="2">{{ old('keperluan') }}</textarea>
                             @error('keperluan')
                                 <div class="invalid-feedback d-block">
                                     {{ $message }}
@@ -196,6 +200,25 @@
 
     <!-- Page JS -->
     <script src="{{ asset('/js/pages-auth.js') }}"></script>
+
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (Session::has('success'))
+        <script type="text/javascript">
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil',
+                text: '{{ Session::get('success') }}',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        </script>
+    @endif
+
+
 </body>
+
 
 </html>
